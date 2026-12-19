@@ -1,0 +1,373 @@
+{
+ "fps": 30,
+ "sockets": {
+  "ball_hands": "between the palms (parent spine, keyed per frame in the catch clips); ball long axis = local +Y",
+  "ball_carry": "tucked under the right arm (parent forearm.R); ball long axis = local +Y"
+ },
+ "clips": {
+  "idle": {
+   "length": 2.0,
+   "contact": null,
+   "loop": true
+  },
+  "stance": {
+   "length": 1.0,
+   "contact": null,
+   "loop": true
+  },
+  "run": {
+   "length": 0.667,
+   "contact": null,
+   "loop": true,
+   "stride": 2.9131
+  },
+  "jog": {
+   "length": 0.8,
+   "contact": null,
+   "loop": true,
+   "stride": 2.1243
+  },
+  "backpedal": {
+   "length": 0.5,
+   "contact": null,
+   "loop": true
+  },
+  "juke": {
+   "length": 0.3,
+   "contact": null,
+   "loop": false
+  },
+  "throw": {
+   "length": 0.6,
+   "contact": null,
+   "loop": false
+  },
+  "catch": {
+   "length": 0.5,
+   "contact": null,
+   "loop": false
+  },
+  "tagged": {
+   "length": 0.5,
+   "contact": null,
+   "loop": false
+  },
+  "celebrate": {
+   "length": 1.0,
+   "contact": null,
+   "loop": true
+  },
+  "celebrate_flex": {
+   "length": 1.2,
+   "contact": null,
+   "loop": true
+  },
+  "celebrate_dance": {
+   "length": 0.8,
+   "contact": null,
+   "loop": true
+  },
+  "celebrate_point": {
+   "length": 1.2,
+   "contact": null,
+   "loop": true
+  },
+  "clap": {
+   "length": 0.5,
+   "contact": null,
+   "loop": true
+  },
+  "frustrated": {
+   "length": 1.4,
+   "contact": null,
+   "loop": false
+  },
+  "dejected": {
+   "length": 1.6,
+   "contact": null,
+   "loop": true
+  },
+  "armswipe": {
+   "length": 0.7,
+   "contact": null,
+   "loop": false
+  },
+  "wave_off": {
+   "length": 0.6,
+   "contact": null,
+   "loop": true
+  },
+  "catch_chest": {
+   "length": 0.5,
+   "contact": 0.2,
+   "loop": false
+  },
+  "catch_high": {
+   "length": 0.5,
+   "contact": 0.233,
+   "loop": false
+  },
+  "catch_low": {
+   "length": 0.5,
+   "contact": 0.233,
+   "loop": false
+  },
+  "catch_side": {
+   "length": 0.5,
+   "contact": 0.2,
+   "loop": false
+  },
+  "tuck": {
+   "length": 0.267,
+   "contact": null,
+   "loop": false
+  },
+  "run_carry": {
+   "length": 0.667,
+   "contact": null,
+   "loop": true,
+   "stride": 2.9131
+  },
+  "juke_carry": {
+   "length": 0.4,
+   "contact": null,
+   "loop": false
+  },
+  "spin": {
+   "length": 0.4,
+   "contact": null,
+   "loop": false
+  },
+  "celebrate_m1": {
+   "length": 2.8,
+   "contact": null,
+   "loop": true,
+   "kind": "mocap",
+   "source": "CMU 49_02 (mocap.cs.cmu.edu), 4.6..7.4 s, retargeted",
+   "what": "two jumps for joy: knees tucked, arms flung out, a deep crouch between"
+  },
+  "celebrate_m2": {
+   "length": 3.0,
+   "contact": null,
+   "loop": true,
+   "kind": "mocap",
+   "source": "CMU 93_05 (mocap.cs.cmu.edu), 0.3..3.3 s, retargeted",
+   "what": "the Charleston: kicks forward and back, knees in and out, arms swinging"
+  },
+  "celebrate_m3": {
+   "length": 3.0,
+   "contact": null,
+   "loop": true,
+   "kind": "mocap",
+   "source": "CMU 15_04 (mocap.cs.cmu.edu), 133.2..136.2 s, retargeted",
+   "what": "the Cabbage Patch: fists circling in front of the chest, knees pumping, hips rolling"
+  },
+  "celebrate_m4": {
+   "length": 3.0,
+   "contact": null,
+   "loop": true,
+   "kind": "mocap",
+   "source": "CMU 79_69 (mocap.cs.cmu.edu), 1.0..4.0 s, retargeted",
+   "what": "arms flung wide and up to the crowd, a happy shimmy"
+  },
+  "celebrate_griddy": {
+   "length": 2.0,
+   "contact": null,
+   "loop": true,
+   "kind": "hand-built on mocap",
+   "source": "pelvis bounce and sway: CMU 02_03 jog (mocap/jog.json); legs, arms hand-keyed",
+   "what": "the griddy: hop and heel-tap on a 2-count, arms swing together, then hands to the eyes (glasses)"
+  },
+  "dive": {
+   "length": 0.8,
+   "contact": null,
+   "loop": false,
+   "travel": 3.204,
+   "root_motion": "game: the clip is in place; the game slides the root (sim dive 9.5 yd/s for 0.45 s, then laid 0.35 s)",
+   "land": 0.5,
+   "kind": "hand-built",
+   "source": "hand-built (layout mechanics); start pose = mocap run frame 0 (CMU 127_07)"
+  },
+  "dive_catch": {
+   "length": 0.8,
+   "contact": 0.367,
+   "loop": false,
+   "travel": 3.204,
+   "root_motion": "game: the clip is in place; the game slides the root (sim dive 9.5 yd/s for 0.45 s, then laid 0.35 s)",
+   "land": 0.5,
+   "kind": "hand-built",
+   "source": "hand-built (layout mechanics); start pose = mocap run frame 0 (CMU 127_07)"
+  },
+  "getup": {
+   "length": 1.0,
+   "contact": null,
+   "loop": false,
+   "kind": "hand-built",
+   "source": "hand-built; frame 0 = dive_catch's last frame"
+  },
+  "swat": {
+   "length": 0.7,
+   "contact": 0.4,
+   "loop": false,
+   "kind": "mocap + hand-aimed arm",
+   "source": "CMU 14_08 (mocap.cs.cmu.edu), 1.7..2.4 s, the jump retargeted; right arm hand-aimed (reach, then the bat down), left arm lowered",
+   "what": "jumps and bats the ball down with the right hand; arm fully extended overhead at contact",
+   "enter": {
+    "clip": "run",
+    "at": 0.0
+   },
+   "exit": {
+    "clip": "run",
+    "at": 0.133
+   },
+   "ball_hands": "slap_R",
+   "hand_at_contact": [
+    -0.331,
+    2.194,
+    0.123
+   ],
+   "ball_at_contact": [
+    -0.434,
+    2.174,
+    0.182
+   ]
+  },
+  "int_catch": {
+   "length": 0.7,
+   "contact": 0.4,
+   "loop": false,
+   "kind": "mocap + IK hands",
+   "source": "CMU 14_08 (mocap.cs.cmu.edu), 1.7..2.4 s, the jump retargeted; hands by IK to the ball, then into the run_carry tuck",
+   "what": "high-points the ball with two hands at the top of a jump, pulls it to the chest, tucks it and runs",
+   "enter": {
+    "clip": "run",
+    "at": 0.0
+   },
+   "exit": {
+    "clip": "run_carry",
+    "at": 0.133
+   },
+   "ball_hands": "gloves_to_carry",
+   "ball_at_contact": [
+    0.019,
+    2.157,
+    0.15
+   ]
+  },
+  "def_break": {
+   "length": 0.4,
+   "contact": null,
+   "loop": false,
+   "stride": 0.781,
+   "travel": 0.781,
+   "root_motion": "game: the clip is in place; the game moves the root FORWARD by root_curve[frame] model metres (travel at the end). Stance feet are planted in the world when it does.",
+   "root_curve": [
+    -0.0,
+    0.0363,
+    0.0762,
+    0.1214,
+    0.1729,
+    0.2313,
+    0.2951,
+    0.364,
+    0.4378,
+    0.5162,
+    0.5993,
+    0.6874,
+    0.7808
+   ],
+   "kind": "mocap",
+   "source": "CMU 102_30 (mocap.cs.cmu.edu), 0.32..0.72 s, retargeted (basketball straight drive from a stop)",
+   "what": "plants and drives at the ball: a sharp, low first step out of the backpedal, then into the run",
+   "enter": {
+    "clip": "backpedal",
+    "at": 0.367
+   },
+   "exit": {
+    "clip": "run",
+    "at": 0.1
+   }
+  },
+  "qb_dropback": {
+   "length": 1.2,
+   "contact": null,
+   "loop": false,
+   "stride": 2.3,
+   "travel": 2.3,
+   "root_motion": "game: the clip is in place; the game moves the root BACKWARD by root_curve[frame] model metres (all of it by frame 27, then the set in place). Scale playback by game drop distance / stride to keep the feet planted.",
+   "root_curve": [
+    0.0,
+    0.0078,
+    0.031,
+    0.0694,
+    0.1223,
+    0.1892,
+    0.269,
+    0.3608,
+    0.4633,
+    0.575,
+    0.6945,
+    0.8202,
+    0.9503,
+    1.0831,
+    1.2169,
+    1.3497,
+    1.4798,
+    1.6055,
+    1.725,
+    1.8367,
+    1.9392,
+    2.031,
+    2.1108,
+    2.1777,
+    2.2306,
+    2.269,
+    2.2922,
+    2.3,
+    2.3,
+    2.3,
+    2.3,
+    2.3,
+    2.3,
+    2.3,
+    2.3,
+    2.3,
+    2.3
+   ],
+   "kind": "hand-built",
+   "source": "hand-built (no CMU trial is a quarterback drop); start = idle f0, end = throw f0 exactly",
+   "what": "three-step drop: hips open, right step back, left step, right plant, a short gather with the left; ball high at the chest in both hands, eyes downfield, ends set to throw",
+   "enter": {
+    "clip": "idle",
+    "at": 0.0
+   },
+   "exit": {
+    "clip": "throw",
+    "at": 0.0
+   },
+   "ball_hands": "qb_palm"
+  },
+  "flag_pull": {
+   "length": 0.5,
+   "contact": 0.267,
+   "loop": false,
+   "stride": 2.1837,
+   "kind": "hand-built on mocap",
+   "source": "hand-built on the mocap run: legs, hips and left arm are the shipped run's frames 0..15 (CMU 127_07); chest and right arm hand-keyed",
+   "what": "a running reach: the chest dips and turns, the right hand goes low to hip height at contact and snatches the flag",
+   "enter": {
+    "clip": "run",
+    "at": 0.0
+   },
+   "exit": {
+    "clip": "run",
+    "at": 0.5
+   },
+   "hand_at_contact": [
+    -0.372,
+    0.898,
+    0.612
+   ]
+  }
+ }
+}

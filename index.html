@@ -1,0 +1,233 @@
+<!doctype html>
+<!-- Ends United 7v7 (Damora, 2026-12-15). GREY BOX, step 1: plain shapes, real rules, 3D broadcast camera (Three.js vendored in vendor/). The rules live in sim.js,
+     drawing and input in game.js. The Blender field drops in later as the background with the same yard mapping
+     (see README.md). Local test build: nothing is sent anywhere. -->
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Ends United 7v7 | Two-minute drill</title>
+<meta name="theme-color" content="#0b0c0d">
+<link rel="icon" href="img/eu-icon-32.png" sizes="32x32">
+<link rel="icon" href="img/eu-icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/eu-icon-180.png">
+<link rel="stylesheet" href="game.css">
+<!-- Google Analytics (account "Ends United", property "Ends United 7v7 Game", Nishan 12-16). Live host only, so local tests send nothing.
+     Kids play this: no ad signals, no ad personalisation, nothing typed is ever sent. -->
+<script>
+if (location.hostname === 'eu7v7.damora.ca') {
+  var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VK1S1XF7CR'; document.head.appendChild(ga);
+  window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date()); gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false }); gtag('config', 'G-VK1S1XF7CR');
+}
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<main class="game" id="game">
+  <div class="turn" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><p>Turn your phone sideways to play</p></div>
+  <canvas id="field" aria-label="Ends United 7v7 football field, seen from above"></canvas>
+
+  <header class="top" id="hud" hidden>
+    <div class="board">
+      <span class="team eu">EU <b id="s-eu">0</b></span>
+      <span class="clock" id="clock">2:00</span>
+      <span class="team riv"><b id="s-riv">0</b> <i id="riv-l">RIV</i></span>
+    </div>
+    <div class="dnd" id="dnd">1st &amp; 15</div>
+  </header>
+
+  <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg>
+  </button>
+  <button class="camb" id="camb" type="button" aria-label="Camera: low. Switch">LOW</button>
+  <nav class="cards" id="cards" hidden aria-label="Play call"></nav>
+  <div class="qbtag" id="qbtag" hidden aria-hidden="true"><span id="qbtag-t">TOUCH QB</span><b id="pclock">10</b></div>
+  <div class="power" id="power" hidden aria-hidden="true"><span class="power-bar"><i id="power-fill"></i></span><b id="power-yd">0 yd</b></div>
+
+  <p class="hint" id="hint" hidden></p>
+  <div class="banner" id="banner" aria-live="assertive" hidden></div>
+
+  <button class="helpb" id="helpb" type="button" aria-label="How to play" hidden>?</button>
+
+  <section class="plate help" id="help" hidden aria-labelledby="help-h">
+    <!-- round 5 (Nishan 12-16): Offense / Defense tabs, and the full live tutorial one tap away at the top -->
+    <div class="help-top">
+      <h2 id="help-h" class="kicker">How to play</h2>
+      <div class="htabs" role="tablist" aria-label="How to play"><button class="htab" type="button" role="tab" id="ht-o" aria-selected="true" aria-controls="steps-o">Offense</button><button class="htab" type="button" role="tab" id="ht-d" aria-selected="false" aria-controls="steps-d">Defense</button></div>
+      <button class="link fullt" id="help-demo" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Watch full tutorial</button>
+    </div>
+    <ol class="steps" id="steps-o" role="tabpanel" aria-labelledby="ht-o">
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="28" rx="5" fill="#1a3a24"/><circle cx="9" cy="13" r="2" fill="#fff"/><circle cx="9" cy="20" r="2" fill="#f2a531"/><circle cx="9" cy="27" r="2" fill="#fff"/><path d="M11 13h8l12 8M11 27h10l10-10" fill="none" stroke="#f2a531" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><b>1 Pick a play</b><span data-t="pick"></span></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="31" rx="12" ry="4.5" fill="none" stroke="#f2a531" stroke-width="2"/><circle cx="20" cy="13" r="4.2" fill="#fff"/><rect x="15.5" y="17.5" width="9" height="12" rx="4" fill="#fff"/><path d="M29 6 l-4 5 M33 11 l-6 2" stroke="#f2a531" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><b>2 Snap</b><span data-t="snap"></span></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="8" cy="28" r="3.5" fill="#fff"/><path d="M10 25 Q 20 4 33 22" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 3.2" stroke-linecap="round"/><circle cx="33" cy="25" r="4" fill="none" stroke="#f2a531" stroke-width="2"/><path d="M22 33 l-9 0 m3 -3 l-3 3 l3 3" fill="none" stroke="#f2a531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>3 Throw</b><span data-t="throw"></span></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 30 Q 18 4 30 14" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 3.2" stroke-linecap="round"/><ellipse cx="31" cy="15" rx="3.6" ry="2.3" fill="#a0612e"/><rect x="13" y="22" width="17" height="6" rx="3" transform="rotate(-25 21 25)" fill="#f2a531"/></svg>
+        <div><b>4 Ball in the air</b><span data-t="air"></span></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="9" cy="26" r="4" fill="#fff" stroke="#f2a531" stroke-width="2"/><path d="M14 24 l6 -6 l4 6 l8 -8" fill="none" stroke="#f2a531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 16 h4 v4" fill="none" stroke="#f2a531" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="31" r="3" fill="#cfd8e3"/></svg>
+        <div><b>5 After the catch</b><span data-t="run"></span></div></li>
+      <li class="rulesbox"><b>Rules</b><span>3 downs to make the line: the 25, then the 10, then the end zone.</span><span>One touch and you're down.</span><span>Touchdown 6, then go for 1 (from the 3) or 2 (from the 10).</span></li>
+    </ol>
+    <ol class="steps" id="steps-d" role="tabpanel" aria-labelledby="ht-d" hidden>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="9" width="11" height="22" rx="3" fill="#1a3a24"/><rect x="14.5" y="9" width="11" height="22" rx="3" fill="#f2a531"/><rect x="27" y="9" width="11" height="22" rx="3" fill="#1a3a24"/><path d="M20 26V15M20 15l-3 3.5M20 15l3 3.5" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>1 Pick a coverage</b><span data-t="dpick"></span></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="14" cy="31" rx="9" ry="3.5" fill="none" stroke="#f2a531" stroke-width="2"/><circle cx="14" cy="12" r="3.8" fill="#fff"/><rect x="10" y="16.5" width="8" height="12" rx="3.6" fill="#fff"/><path d="M24 22h11M35 22l-4-3.5M35 22l-4 3.5" stroke="#f2a531" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>2 Steer your man</b><span data-t="dsteer"></span></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 26 Q 16 2 30 12" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 3.2" stroke-linecap="round"/><ellipse cx="31" cy="13" rx="3.6" ry="2.3" fill="#a0612e"/><rect x="14" y="24" width="16" height="6" rx="3" fill="#fff" transform="rotate(-24 22 27)"/><circle cx="12" cy="31" r="3.4" fill="#fff"/></svg>
+        <div><b>3 Ball in the air</b><span data-t="ddive"></span></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="20" r="6" fill="#fff"/><circle cx="27" cy="20" r="6" fill="#c9303f"/><path d="M20 9v5M20 26v5M13 12l3 3M27 12l-3 3" stroke="#f2a531" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><b>4 Touch the runner</b><span data-t="dtouch"></span></div></li>
+      <li class="rulesbox"><b>Rules</b><span>Stop them on 3 downs and it's your ball.</span><span>Catch their pass and it's your ball.</span><span>Lift your thumb and your man plays on his own.</span></li>
+    </ol>
+    <div class="row"><button class="btn" id="help-ok" type="button">Got it</button></div>
+  </section>
+  <section class="plate draw" id="draw" hidden aria-labelledby="draw-h">
+    <div class="draw-l"><canvas id="draw-c" aria-label="Your play: tap a receiver, drag his route"></canvas><p class="draw-tip" id="draw-tip"></p></div>
+    <div class="draw-r">
+      <h2 id="draw-h" class="kicker">Make your own play</h2>
+      <div class="slots" role="group" aria-label="My plays"><button class="slot" type="button" data-k="0">My 1</button><button class="slot" type="button" data-k="1">My 2</button><button class="slot" type="button" data-k="2">My 3</button></div>
+      <button class="btn" id="draw-run" type="button">Run it now</button>
+      <button class="btn alt" id="draw-save" type="button">Save to My 1</button>
+      <div class="draw-foot"><button class="link" id="draw-clear" type="button">Clear</button><button class="link" id="draw-back" type="button">Back</button></div>
+    </div>
+  </section>
+  <section class="plate" id="convert" hidden aria-labelledby="conv-h">
+    <p class="kicker">Touchdown</p>
+    <h2 id="conv-h" class="display">Go for the convert</h2>
+    <div class="row">
+      <button class="btn" id="c1" type="button">1 point<small>from the 3</small></button>
+      <button class="btn alt" id="c2" type="button">2 points<small>from the 10</small></button>
+    </div>
+  </section>
+
+  <!-- start (round 4): two big mode cards, each with its length (one tap starts it), ROOKIE / PRO under them. The last pick is lit. -->
+  <section class="plate startp" id="start" aria-labelledby="start-h">
+    <button class="careerb" id="careerb" type="button" aria-label="Your career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0V3zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 12v4M8 21h8M9 21l1-5h4l1 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span id="careerb-t">CAREER</span></button>
+    <p class="kicker brandk"><img class="eu-mark" src="img/eu-globe-white-640.png" alt="" width="640" height="299">Ends United &middot; 7v7 touch</p>
+    <h1 id="start-h" class="display">Pick your <em>game</em></h1>
+    <p class="beat" id="beat" hidden></p>
+    <div class="modes">
+      <div class="mode" role="group" aria-labelledby="mq-t">
+        <p class="mode-t" id="mq-t">Quick drill</p><p class="mode-l">Offense. Beat the clock.</p>
+        <div class="mode-go"><button class="btn" id="go2" type="button">2 MIN<small id="best2"></small></button><button class="btn alt" id="go1" type="button">1 MIN<small id="best1"></small></button></div>
+      </div>
+      <div class="mode full" role="group" aria-labelledby="mf-t">
+        <p class="mode-t" id="mf-t">Full game</p><p class="mode-l">Offense and defense. 4 quarters.</p>
+        <div class="mode-go"><button class="btn alt" id="fg2" type="button">2 MIN<small>a quarter</small></button><button class="btn alt" id="fg1" type="button">1 MIN<small>a quarter</small></button></div>
+      </div>
+    </div>
+    <div class="lvl" role="radiogroup" aria-label="Difficulty">
+      <button type="button" role="radio" class="lv" id="lv-rookie" data-lv="rookie" aria-checked="true">ROOKIE<small>easy start, gets harder</small></button>
+      <button type="button" role="radio" class="lv" id="lv-pro" data-lv="pro" aria-checked="false">PRO<small>tight from the first snap</small></button>
+      <button type="button" class="lv sideb" id="sideb" aria-label="Your end: tap to flip"><span id="sideb-t">ATTACK &rarr;</span><small>tap to flip ends</small></button>
+    </div>
+    <button class="link back" id="backres" type="button" hidden>&larr; Back to results</button>
+    <p class="fine">3 downs to make the 25, then the 10, then the end zone. One touch and you're down. <button class="link" id="howb" type="button">How to play</button></p>
+    <div class="sp" id="sp-start"></div>
+  </section>
+
+  <!-- FULL GAME (round 4): your coverage cards (right, behind the Rivals' backfield), the "you" tag, plates, pause -->
+  <nav class="dcards" id="dcards" hidden aria-label="Your defense">
+    <p class="dtag" id="dtag">Your D <b id="dclock">6</b></p>
+    <button class="dcard" type="button" data-card="deep" aria-pressed="false"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 25V9M30 9l-4 5M30 9l4 5M12 25V12M12 12l-4 5M12 12l4 5M48 25V12M48 12l-4 5M48 12l4 5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>DEEP<kbd>1</kbd></b><span>Stay deep</span></button>
+    <button class="dcard" type="button" data-card="man" aria-pressed="false"><svg viewBox="0 0 60 30" aria-hidden="true"><circle cx="14" cy="8" r="4" fill="currentColor"/><circle cx="46" cy="8" r="4" fill="currentColor"/><path d="M14 26V14M46 26V14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="14" cy="26" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="46" cy="26" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>MAN<kbd>2</kbd></b><span>Man up</span></button>
+    <button class="dcard" type="button" data-card="rush" aria-pressed="false"><svg viewBox="0 0 60 30" aria-hidden="true"><circle cx="50" cy="15" r="5" fill="currentColor"/><path d="M8 6l30 7M8 24l30-7M38 13l-5-4M38 13l-4 4M38 17l-4-4M38 17l-5 4" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>RUSH<kbd>3</kbd></b><span>Rush</span></button>
+  </nav>
+  <div class="youtag" id="youtag" hidden aria-hidden="true">YOU</div>
+  <section class="plate fgp" id="fgplate" hidden aria-live="assertive" aria-labelledby="fgp-h">
+    <img class="eu-mark sm" src="img/eu-globe-white-640.png" alt="" width="640" height="299">
+    <p class="kicker" id="fgp-k"></p>
+    <h2 id="fgp-h" class="display"></h2>
+    <p class="fgp-s" id="fgp-s"></p>
+    <dl class="fgp-st" id="fgp-st" hidden><div><dt>EU</dt><dd id="fgp-eu"></dd></div><div><dt>Rivals</dt><dd id="fgp-riv"></dd></div></dl>
+    <button class="btn" id="fgp-go" type="button" hidden>Start the 2nd half</button>
+  </section>
+  <section class="plate pausep" id="pause" hidden aria-labelledby="pause-h">
+    <img class="eu-mark sm" src="img/eu-globe-white-640.png" alt="" width="640" height="299">
+    <p class="kicker">Full game</p>
+    <h2 id="pause-h" class="display">Paused</h2>
+    <p class="fgp-s" id="pause-s"></p>
+    <div class="row"><button class="btn" id="resume" type="button">Resume</button><button class="btn alt" id="quit" type="button">Quit</button></div>
+    <p class="fine"><button class="link" id="pause-help" type="button">How to play</button></p>
+  </section>
+
+  <section class="plate endp" id="end" hidden aria-labelledby="end-h">
+    <div class="endgrid">
+      <div class="res">
+        <p class="kicker" id="end-k">Final</p>
+        <h2 id="end-h" class="display big"><span>EU <b id="f-eu">0</b></span><i>&ndash;</i><span><b id="f-riv">0</b> RIV</span></h2>
+        <h2 id="end-fg" class="display big fgres"></h2>
+        <p class="fgres fgline" id="end-line"></p>
+        <p class="verdict" id="verdict"></p>
+        <p class="newbest" id="newbest" hidden>New best!</p>
+        <p class="newach" id="newach" hidden></p>
+        <dl class="stats">
+          <div><dt>Comp</dt><dd id="st-comp">0/0</dd></div>
+          <div><dt>Yards</dt><dd id="st-yds">0</dd></div>
+          <div><dt>TDs</dt><dd id="st-td">0</dd></div>
+          <div><dt>Your best</dt><dd id="st-best">0</dd></div>
+        </dl>
+        <div class="row"><button class="btn alt" id="challenge" type="button">Challenge a friend</button><button class="btn alt" id="again" type="button">Play again</button></div>
+      </div>
+      <div class="pitch">
+        <img class="eu-mark pm" src="img/eu-globe-white-640.png" alt="Ends United" width="640" height="299">
+        <p class="pitch-h">Want to play for real?</p>
+        <p class="pitch-t">Ends United is a pro-coached 7v7 team in the GTA. Tryouts and summer training for 15U and 18U.</p>
+        <button class="btn" id="to-parent" type="button">Ask my parent</button>
+        <p class="pitch-s">Sends your parent a link with the info.</p>
+      </div>
+    </div>
+    <div class="endfoot"><button class="link" id="menu" type="button">Change mode</button><div class="sp" id="sp-end"></div></div>
+  </section>
+  <!-- round 6: your career (this phone only), the ladder to the Hall of Fame, 20 achievements; the promotion plate after a game -->
+  <section class="plate careerp" id="career" hidden aria-labelledby="cr-h">
+    <p class="kicker">Your career &middot; saved on this phone</p>
+    <h2 id="cr-h" class="display">Rookie</h2>
+    <ol class="ladder" id="ladder"></ol>
+    <p class="cr-next" id="cr-next"></p>
+    <div class="crgrid">
+      <dl class="stats crstats" id="crstats"></dl>
+      <div class="achs" id="achs" aria-label="Achievements"></div>
+    </div>
+    <div class="row"><button class="btn" id="cr-back" type="button">Back</button></div>
+  </section>
+  <section class="plate promop" id="promo" hidden aria-live="assertive" aria-labelledby="pr-h">
+    <img class="eu-mark sm" src="img/eu-globe-white-640.png" alt="" width="640" height="299">
+    <p class="kicker" id="pr-k">Career</p>
+    <h2 id="pr-h" class="display big">Promoted</h2>
+    <p class="pr-r" id="pr-r"></p>
+    <p class="pr-s" id="pr-s"></p>
+    <div class="row"><button class="btn" id="pr-go" type="button">Continue</button></div>
+  </section>
+  <p class="toast" id="toast" role="status" hidden></p>
+  <div class="flash" id="flash" hidden></div>
+
+  <!-- the live How to play demo: dim, caption, ghost finger (cursor on desk), Skip; the end card -->
+  <div class="demo" id="demo" hidden>
+    <div class="dim" id="dim"></div>
+    <div class="demo-bar"><span class="demo-tag">How to play</span><button class="link" id="d-steps2" type="button">Show the steps</button><button class="skip" id="d-skip" type="button">Skip</button></div>
+    <div class="cap" id="cap" hidden aria-live="polite"><span class="cap-n" id="cap-n"></span><span class="cap-t" id="cap-t"></span></div>
+    <section class="plate demo-end" id="demo-end" hidden aria-labelledby="de-h">
+      <p class="kicker">That's the game</p>
+      <h2 id="de-h" class="display">Your <em>turn</em></h2>
+      <p class="lede">3 downs to make the line. One touch and you're down. Touchdown 6, then go for 1 (from the 3) or 2 (from the 10).</p>
+      <div class="row three"><button class="btn" id="d-play" type="button">Got it, let me play</button><button class="btn alt" id="d-replay" type="button">Replay</button><button class="btn alt" id="d-steps" type="button">Show the steps</button></div>
+    </section>
+  </div>
+  <div class="guide" id="guide" hidden aria-live="polite"><span id="g-t"></span><button class="skip" id="g-skip" type="button">Skip</button></div>
+  <div id="ghost-trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ghost" id="ghost" hidden aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+
+  <section class="splash" id="splash" hidden aria-live="assertive"><p class="sp-big" id="sp-big"></p><p class="sp-score" id="sp-score"></p><p class="sp-sub" id="sp-sub"></p></section>
+</main>
+<script src="sim.js"></script>
+<script src="botbrain.js"></script>
+<script src="fullgame.js"></script>
+<script src="demo.js"></script>
+<script src="career.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

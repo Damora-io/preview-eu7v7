@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Ends United 7v7 (Damora, 2026-12-15). GREY BOX 2D (straight down, kept for reference), real rules. The rules live in sim.js,
+     drawing and input in game.js. The Blender field drops in later as the background with the same yard mapping
+     (see README.md). Local test build: nothing is sent anywhere. -->
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Ends United 7v7 | Two-minute drill</title>
+<meta name="theme-color" content="#0b0c0d">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main class="game" id="game">
+  <div class="turn" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><p>Turn your phone sideways to play</p></div>
+  <canvas id="field" aria-label="Ends United 7v7 football field, seen from above"></canvas>
+
+  <header class="top" id="hud" hidden>
+    <div class="board">
+      <span class="team eu">EU <b id="s-eu">0</b></span>
+      <span class="clock" id="clock">2:00</span>
+      <span class="team riv"><b id="s-riv">0</b> RIV</span>
+    </div>
+    <div class="dnd" id="dnd">1st &amp; 15</div>
+  </header>
+
+  <nav class="cards" id="cards" hidden aria-label="Play call"></nav>
+  <button class="hike" id="hike" type="button" hidden>HIKE <small id="pclock">10</small></button>
+
+  <p class="hint" id="hint" hidden></p>
+  <div class="banner" id="banner" aria-live="assertive" hidden></div>
+
+  <section class="plate" id="convert" hidden aria-labelledby="conv-h">
+    <p class="kicker">Touchdown</p>
+    <h2 id="conv-h" class="display">Go for the convert</h2>
+    <div class="row">
+      <button class="btn" id="c1" type="button">1 point<small>from the 3</small></button>
+      <button class="btn alt" id="c2" type="button">2 points<small>from the 10</small></button>
+    </div>
+  </section>
+
+  <section class="plate" id="start" aria-labelledby="start-h">
+    <p class="kicker">Ends United &middot; 7v7 touch</p>
+    <h1 id="start-h" class="display">Run the <em>two-minute drill</em></h1>
+    <p class="lede">You have the ball. Score as much as you can before the clock hits zero.</p>
+    <p class="how" id="how"></p>
+    <div class="row">
+      <button class="btn" id="go2" type="button">2-minute drill</button>
+      <button class="btn alt" id="go1" type="button">1-minute quick</button>
+    </div>
+    <p class="fine">3 downs to make the 25, then the 10, then the end zone. 4 seconds to throw. One touch and you're down.</p>
+  </section>
+
+  <section class="plate" id="end" hidden aria-labelledby="end-h">
+    <p class="kicker" id="end-k">Final</p>
+    <h2 id="end-h" class="display big"><span>EU <b id="f-eu">0</b></span><i>&ndash;</i><span><b id="f-riv">0</b> RIV</span></h2>
+    <p class="verdict" id="verdict"></p>
+    <dl class="stats">
+      <div><dt>Completions</dt><dd id="st-comp">0/0</dd></div>
+      <div><dt>Yards</dt><dd id="st-yds">0</dd></div>
+      <div><dt>Touchdowns</dt><dd id="st-td">0</dd></div>
+      <div><dt>Best</dt><dd id="st-best">0</dd></div>
+    </dl>
+    <div class="row">
+      <button class="btn" id="again" type="button">Play again</button>
+      <button class="btn alt" id="menu" type="button">Change mode</button>
+    </div>
+  </section>
+</main>
+<script src="sim.js"></script>
+<script src="game2d.js"></script>
+</body>
+</html>

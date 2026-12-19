@@ -1,0 +1,406 @@
+{
+ "_about": "Ends United 7v7 game sound kit, sound seat 2026-12-15. Every file is levelled already: one-shots peak about -13 LUFS momentary (400 ms), the crowd bed sits at -30 LUFS, the music at -24 LUFS integrated. 'gain' is the suggested Web Audio GainNode value on top of that (0-1). Formats: m4a (AAC) first, mp3 fallback; both decode on iOS Safari and every current browser. Loops: decode, then AudioBufferSourceNode loop=true with loopStart=loop_start_s and loopEnd=loop_end_s, and start(0, loop_start_s). The file carries 0.15 s of its own loop on each side, so a decoder that adds a few ms of codec priming still loops without a click.",
+ "sounds": {
+  "snap": {
+   "files": {
+    "m4a": "snap.m4a",
+    "mp3": "snap.mp3"
+   },
+   "duration_s": 0.726,
+   "gain": 1.0,
+   "loop": false,
+   "event": "snap",
+   "channels": 1,
+   "note": "HIKE: the QB's hut and the leather into his hands",
+   "measured": {
+    "m_max_lufs": -17.7,
+    "k100_lufs": -13.6,
+    "tp_dbtp": -1.0
+   }
+  },
+  "whistle": {
+   "files": {
+    "m4a": "whistle.m4a",
+    "mp3": "whistle.mp3"
+   },
+   "duration_s": 0.435,
+   "gain": 0.66,
+   "loop": false,
+   "event": "whistle",
+   "channels": 1,
+   "note": "play starts / ball dead",
+   "measured": {
+    "m_max_lufs": -13.0,
+    "k100_lufs": -8.4,
+    "tp_dbtp": -3.5
+   }
+  },
+  "throw": {
+   "files": {
+    "m4a": "throw.m4a",
+    "mp3": "throw.mp3"
+   },
+   "duration_s": 0.46,
+   "gain": 0.89,
+   "loop": false,
+   "event": "throw",
+   "channels": 1,
+   "note": "release: the ball leaves the hand",
+   "measured": {
+    "m_max_lufs": -19.5,
+    "k100_lufs": -14.0,
+    "tp_dbtp": -1.0
+   }
+  },
+  "catch": {
+   "files": {
+    "m4a": "catch.m4a",
+    "mp3": "catch.mp3"
+   },
+   "duration_s": 0.493,
+   "gain": 1.0,
+   "loop": false,
+   "event": "catch",
+   "channels": 1,
+   "note": "ball caught",
+   "measured": {
+    "m_max_lufs": -21.2,
+    "k100_lufs": -15.2,
+    "tp_dbtp": -1.0
+   }
+  },
+  "drop": {
+   "files": {
+    "m4a": "drop.m4a",
+    "mp3": "drop.mp3"
+   },
+   "duration_s": 0.717,
+   "gain": 0.97,
+   "loop": false,
+   "event": "drop",
+   "channels": 1,
+   "note": "incomplete / drop: ball on the turf",
+   "measured": {
+    "m_max_lufs": -19.2,
+    "k100_lufs": -13.2,
+    "tp_dbtp": -1.0
+   }
+  },
+  "dive": {
+   "files": {
+    "m4a": "dive.m4a",
+    "mp3": "dive.mp3"
+   },
+   "duration_s": 0.971,
+   "gain": 0.99,
+   "loop": false,
+   "event": "dive",
+   "channels": 1,
+   "note": "receiver dive or dive for the end zone",
+   "measured": {
+    "m_max_lufs": -18.9,
+    "k100_lufs": -13.4,
+    "tp_dbtp": -1.0
+   }
+  },
+  "juke": {
+   "files": {
+    "m4a": "juke.m4a",
+    "mp3": "juke.mp3"
+   },
+   "duration_s": 0.448,
+   "gain": 0.72,
+   "loop": false,
+   "event": "juke",
+   "channels": 1,
+   "note": "juke flick (frequent: kept lower)",
+   "measured": {
+    "m_max_lufs": -16.3,
+    "k100_lufs": -11.2,
+    "tp_dbtp": -1.0
+   }
+  },
+  "down": {
+   "files": {
+    "m4a": "down.m4a",
+    "mp3": "down.mp3"
+   },
+   "duration_s": 0.436,
+   "gain": 1.0,
+   "loop": false,
+   "event": "down",
+   "channels": 1,
+   "note": "touch = down (two-hand tag)",
+   "measured": {
+    "m_max_lufs": -23.9,
+    "k100_lufs": -17.9,
+    "tp_dbtp": -1.0
+   }
+  },
+  "tick": {
+   "files": {
+    "m4a": "tick.m4a",
+    "mp3": "tick.mp3"
+   },
+   "duration_s": 0.48,
+   "gain": 0.66,
+   "loop": false,
+   "event": "tick",
+   "channels": 1,
+   "note": "pass clock: play once per 0.5 s or 1 s in the last 2 s of the 4 s ring",
+   "measured": {
+    "m_max_lufs": -20.4,
+    "k100_lufs": -14.4,
+    "tp_dbtp": -1.0
+   }
+  },
+  "sack": {
+   "files": {
+    "m4a": "sack.m4a",
+    "mp3": "sack.mp3"
+   },
+   "duration_s": 0.712,
+   "gain": 1.0,
+   "loop": false,
+   "event": "sack",
+   "channels": 1,
+   "note": "pass clock ran out = sack",
+   "measured": {
+    "m_max_lufs": -13.0,
+    "k100_lufs": -12.6,
+    "tp_dbtp": -3.7
+   }
+  },
+  "firstdown": {
+   "files": {
+    "m4a": "firstdown.m4a",
+    "mp3": "firstdown.mp3"
+   },
+   "duration_s": 1.7,
+   "gain": 0.82,
+   "loop": false,
+   "event": "firstdown",
+   "channels": 1,
+   "note": "first down made",
+   "measured": {
+    "m_max_lufs": -12.0,
+    "k100_lufs": -9.3,
+    "tp_dbtp": -2.3
+   }
+  },
+  "td": {
+   "files": {
+    "m4a": "td.m4a",
+    "mp3": "td.mp3"
+   },
+   "duration_s": 3.0,
+   "gain": 1.0,
+   "loop": false,
+   "event": "td",
+   "channels": 1,
+   "note": "touchdown",
+   "measured": {
+    "m_max_lufs": -12.6,
+    "k100_lufs": -12.0,
+    "tp_dbtp": -1.0
+   }
+  },
+  "int": {
+   "files": {
+    "m4a": "int.m4a",
+    "mp3": "int.mp3"
+   },
+   "duration_s": 1.6,
+   "gain": 0.99,
+   "loop": false,
+   "event": "int",
+   "channels": 1,
+   "note": "interception (crowd groan)",
+   "measured": {
+    "m_max_lufs": -14.0,
+    "k100_lufs": -12.9,
+    "tp_dbtp": -2.4
+   }
+  },
+  "tap": {
+   "files": {
+    "m4a": "tap.m4a",
+    "mp3": "tap.mp3"
+   },
+   "duration_s": 0.07,
+   "gain": 1.0,
+   "loop": false,
+   "event": "tap",
+   "channels": 1,
+   "note": "menu and play-card taps",
+   "measured": {
+    "m_max_lufs": -27.0,
+    "k100_lufs": -21.0,
+    "tp_dbtp": -1.0
+   }
+  },
+  "gameover": {
+   "files": {
+    "m4a": "gameover.m4a",
+    "mp3": "gameover.mp3"
+   },
+   "duration_s": 2.48,
+   "gain": 0.97,
+   "loop": false,
+   "event": "gameover",
+   "channels": 1,
+   "note": "game clock out",
+   "measured": {
+    "m_max_lufs": -12.0,
+    "k100_lufs": -10.7,
+    "tp_dbtp": -1.7
+   }
+  },
+  "ooh": {
+   "files": {
+    "m4a": "ooh.m4a",
+    "mp3": "ooh.mp3"
+   },
+   "duration_s": 1.0,
+   "gain": 1.0,
+   "loop": false,
+   "event": "ooh",
+   "channels": 1,
+   "note": "crowd: near miss (a pass just off the hands, a dive that falls short): rises and cuts",
+   "measured": {
+    "m_max_lufs": -15.0,
+    "k100_lufs": -14.3,
+    "tp_dbtp": -3.5
+   }
+  },
+  "aah": {
+   "files": {
+    "m4a": "aah.m4a",
+    "mp3": "aah.mp3"
+   },
+   "duration_s": 1.76,
+   "gain": 1.0,
+   "loop": false,
+   "event": "aah",
+   "channels": 1,
+   "note": "crowd: disappointed (drop, sack, stopped short of the line): falls away",
+   "measured": {
+    "m_max_lufs": -15.0,
+    "k100_lufs": -14.1,
+    "tp_dbtp": -4.5
+   }
+  },
+  "cheer": {
+   "files": {
+    "m4a": "cheer.m4a",
+    "mp3": "cheer.mp3"
+   },
+   "duration_s": 1.945,
+   "gain": 0.88,
+   "loop": false,
+   "event": "cheer",
+   "channels": 1,
+   "note": "crowd: a solid catch, short",
+   "measured": {
+    "m_max_lufs": -14.0,
+    "k100_lufs": -12.4,
+    "tp_dbtp": -2.6
+   }
+  },
+  "bigcheer": {
+   "files": {
+    "m4a": "bigcheer.m4a",
+    "mp3": "bigcheer.mp3"
+   },
+   "duration_s": 3.905,
+   "gain": 1.0,
+   "loop": false,
+   "event": "bigcheer",
+   "channels": 1,
+   "note": "crowd: a big gain or a broken tackle, a 2 s swell",
+   "measured": {
+    "m_max_lufs": -13.0,
+    "k100_lufs": -12.6,
+    "tp_dbtp": -2.3
+   }
+  },
+  "tdsting": {
+   "files": {
+    "m4a": "tdsting.m4a",
+    "mp3": "tdsting.mp3"
+   },
+   "duration_s": 3.6,
+   "gain": 0.68,
+   "loop": false,
+   "event": "tdsting",
+   "channels": 2,
+   "note": "optional: on the touchdown, with td; same key and feel as the music",
+   "measured": {
+    "m_max_lufs": -16.0,
+    "k100_lufs": -10.7,
+    "tp_dbtp": -4.0
+   }
+  },
+  "crowd": {
+   "files": {
+    "m4a": "crowd.m4a",
+    "mp3": "crowd.mp3"
+   },
+   "duration_s": 26.3,
+   "gain": 1.0,
+   "loop": true,
+   "loop_start_s": 0.15,
+   "loop_end_s": 26.15,
+   "loop_len_s": 26.0,
+   "event": "crowd",
+   "channels": 2,
+   "note": "stadium bed under everything during play; swell it 0.5 s with firstdown/td if wanted",
+   "measured": {
+    "lufs_i": -30.0,
+    "tp_dbtp": -3.5
+   }
+  },
+  "music": {
+   "files": {
+    "m4a": "music.m4a",
+    "mp3": "music.mp3"
+   },
+   "duration_s": 60.3,
+   "gain": 1.0,
+   "loop": true,
+   "loop_start_s": 0.15,
+   "loop_end_s": 60.150125,
+   "loop_len_s": 60.000125,
+   "event": "music",
+   "channels": 2,
+   "note": "chill loop: menus and between plays; dip it 6 dB during a play if it feels busy",
+   "measured": {
+    "lufs_i": -24.0,
+    "tp_dbtp": -12.0
+   }
+  },
+  "qbcall": {
+   "files": {
+    "m4a": "qb-hut.m4a",
+    "mp3": "qb-hut.mp3"
+   },
+   "duration_s": 1.446,
+   "gain": 1.0,
+   "loop": false,
+   "event": "qbcall",
+   "hut_at_s": 1.096,
+   "note": "QB voice 'Set... HUT!' = Nishan's pick qb-deuce-set-t1 (12-15). hut_at_s = where the HUT lands (0.35 s before the end; the smack goes 0.1 s after it); the game lines the HUT up with the snap."
+  },
+  "smack": {
+   "files": {
+    "m4a": "snap-smack.m4a",
+    "mp3": "snap-smack.mp3"
+   },
+   "duration_s": 0.426,
+   "gain": 1.0,
+   "loop": false,
+   "event": "smack",
+   "note": "the ball into the QB's hands, played 0.1 s after the HUT (0.25 s before the voice file ends)"
+  }
+ }
+}

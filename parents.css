@@ -1,0 +1,139 @@
+/* Ends United 7v7 parent page. The club site's look: night greys, bone text, amber the only pop. */
+:root {
+  --night: #0b0c0e; --night-2: #141619; --night-3: #1c1f23;
+  --bone: #ece8e1; --bone-2: #c4c0b8; --steel: #8f9296;
+  --amber: #f2ab4c; --amber-hi: #ffc777; --amber-ink: #1b1206;
+  --line: rgba(236, 232, 225, .13); --line-2: rgba(236, 232, 225, .28);
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --cond: "Saira Condensed", "Arial Narrow", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gut: clamp(18px, 5vw, 48px);
+  --max: 760px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--night); color: var(--bone); font: 400 16px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  background-image: radial-gradient(1200px 520px at 50% -160px, rgba(242, 171, 76, .14), transparent 70%);
+  background-repeat: no-repeat;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.test-banner {
+  position: sticky; top: 0; z-index: 20; text-align: center; padding: 7px 12px calc(7px);
+  padding-top: max(7px, env(safe-area-inset-top));
+  background: var(--amber); color: var(--amber-ink); font: 700 13px/1.2 var(--cond); letter-spacing: .12em; text-transform: uppercase;
+}
+
+.top {
+  max-width: calc(var(--max) + 2 * var(--gut)); margin: 0 auto; padding: 18px var(--gut) 0;
+  padding-left: max(var(--gut), env(safe-area-inset-left)); padding-right: max(var(--gut), env(safe-area-inset-right));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 18px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; }
+.brand b { color: var(--amber); font-weight: 800; }
+.brand img { width: auto; height: 40px; }   /* round 5: the real EU globe mark (wide) */
+.top-ig { color: var(--steel); font-size: 14px; text-decoration: none; }
+.top-ig:hover { color: var(--bone); }
+
+main, .foot {
+  max-width: calc(var(--max) + 2 * var(--gut)); margin: 0 auto;
+  padding-left: max(var(--gut), env(safe-area-inset-left)); padding-right: max(var(--gut), env(safe-area-inset-right));
+}
+
+.hero { padding: clamp(36px, 8vh, 80px) 0 clamp(28px, 6vh, 56px); }
+.kicker { margin: 0 0 14px; color: var(--amber); font: 700 14px/1 var(--cond); letter-spacing: .18em; text-transform: uppercase; }
+.hero h1 { margin: 0; font: 400 clamp(34px, 8.2vw, 60px)/1.04 var(--serif); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.hero-sub { margin: 16px 0 0; color: var(--bone-2); font-size: 17px; }
+.lede { margin: 22px 0 28px; color: var(--bone-2); max-width: 36em; }
+.lede em { color: var(--bone); font-style: normal; font-weight: 600; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px;
+  background: var(--amber); color: var(--amber-ink); text-decoration: none; cursor: pointer;
+  font: 800 18px/1 var(--cond); letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 0 10px 30px rgba(242, 171, 76, .18); transition: transform .2s var(--ease), background .2s;
+}
+.btn:hover { background: var(--amber-hi); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, input:focus-visible + span, .box input:focus-visible { outline: 2px solid var(--amber-hi); outline-offset: 3px; }
+.btn-full { width: 100%; margin-top: 8px; }
+
+.block { padding: clamp(28px, 6vh, 52px) 0; border-top: 1px solid var(--line); }
+.block h2 { margin: 0 0 18px; font: 800 clamp(30px, 7vw, 46px)/1 var(--cond); letter-spacing: .02em; text-transform: uppercase; }
+.block h3 { margin: 26px 0 12px; font: 700 20px/1.1 var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--bone-2); }
+
+.quote { margin: 0 0 22px; font: 400 clamp(21px, 4.6vw, 28px)/1.25 var(--serif); color: var(--bone); }
+.quote span { display: block; margin-top: 8px; font: 500 13px/1 var(--sans); color: var(--steel); letter-spacing: .04em; }
+
+.coaches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.coaches li { background: var(--night-2); padding: 14px 16px; display: grid; gap: 2px; }
+.coaches b { font: 700 21px/1.1 var(--cond); letter-spacing: .03em; text-transform: uppercase; }
+.coaches span { color: var(--bone-2); font-size: 15px; }
+.coaches i { color: var(--steel); font-style: normal; font-size: 13px; }
+
+.season { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.stat { background: var(--night-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.stat b { display: block; font: 800 30px/1 var(--cond); color: var(--amber); letter-spacing: .02em; }
+.stat span { display: block; margin-top: 4px; color: var(--bone-2); font-size: 15px; }
+
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ticks li { position: relative; padding-left: 26px; color: var(--bone-2); }
+.ticks li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 12px; height: 6px; border-left: 2px solid var(--amber); border-bottom: 2px solid var(--amber); transform: rotate(-45deg); }
+
+.programs { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.programs article { background: var(--night-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.programs h3 { margin: 0 0 6px; color: var(--bone); }
+.programs p { margin: 0; color: var(--bone-2); font-size: 15px; }
+
+.form-block { padding-bottom: clamp(40px, 8vh, 72px); }
+.form-lede { margin: -6px 0 22px; color: var(--bone-2); }
+form { display: grid; gap: 16px; }
+.field { margin: 0; padding: 0; border: 0; min-width: 0; }
+.field label, legend { display: block; margin-bottom: 7px; font-weight: 600; font-size: 15px; padding: 0; }
+.field small { color: var(--steel); font-weight: 400; }
+input[type="text"], input:not([type]), input[type="email"], input[type="tel"] {
+  width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2);
+  background: var(--night-2); color: var(--bone); font: 400 16px/1.2 var(--sans); -webkit-appearance: none; appearance: none;
+}
+input:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(242, 171, 76, .2); }
+input[aria-invalid="true"] { border-color: #e07a5f; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; margin: 0; }
+.chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chips span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--night-2); color: var(--bone-2); font-weight: 500; font-size: 15px; user-select: none;
+}
+.chips input:checked + span { background: rgba(242, 171, 76, .14); border-color: var(--amber); color: var(--bone); }
+
+.consent { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--night-2); }
+.box { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; cursor: pointer; font-size: 15px; color: var(--bone-2); }
+.box input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--amber); }
+.fine { margin: 0; color: var(--steel); font-size: 13px; }
+.privacy { margin: 0; color: var(--bone-2); font-size: 14px; }
+
+.err { display: none; margin: 6px 0 0; color: #f0a08a; font-size: 14px; }
+.err.show { display: block; }
+
+.thanks { padding: 22px 18px; border: 1px solid var(--amber); border-radius: 16px; background: rgba(242, 171, 76, .08); outline: none; }
+.thanks h3 { margin: 0 0 8px; color: var(--bone); font-size: 26px; }
+.thanks p { margin: 0 0 10px; color: var(--bone-2); }
+.thanks .btn { margin-top: 8px; }
+
+.foot { padding-top: 28px; padding-bottom: max(32px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--steel); font-size: 14px; text-align: center; }
+.foot p { margin: 0 0 8px; }
+.foot a { color: var(--bone-2); }
+.powered { font-size: 13px; }
+
+@media (min-width: 700px) {
+  .coaches { grid-template-columns: 1fr 1fr; }
+  .season { grid-template-columns: repeat(3, 1fr); }
+  .programs { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
